@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    uses: opensquash/.github/.github/workflows/reusable-bun-ci.yml@4e2f5d08fdd467d01921b2d8ff2b486673a7209e # main
+    with:
+      typecheck-command: "bun run typecheck"
+      test-command: "bun test"

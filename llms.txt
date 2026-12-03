@@ -1,0 +1,24 @@
+# taste-engine
+
+> Zero-dependency Personal Taste Ledger, Quiet Room Rorschach calibration studio, held-out validator, and privacy-tiered TASTE.md compiler.
+
+## Index
+
+- [.agents/skills/taste-engine/SKILL.md](.agents/skills/taste-engine/SKILL.md): Query, compile, diff, validate, and export privacy-tiered TASTE.md, taste-card.v1.json, OS themes, UI specs, AI art briefs, and compact agent context from a local taste-engine ledger. Use when grounding an agent in user taste or managing taste-engine snapshots.
+- [.open-template.json](.open-template.json): Template provenance and managed file manifest
+- [AGENTS.md](AGENTS.md): Canonical contributor and coding-agent instructions
+- [ARCHITECTURE.md](ARCHITECTURE.md): System architecture overview and module boundaries
+- [CHANGELOG.md](CHANGELOG.md): Release history and notable changes
+- [DESIGN.md](DESIGN.md): Visual design tokens and UI conventions
+- [Dockerfile](Dockerfile): Hardened container build definition
+- [Justfile](Justfile): Operator and developer task runner recipes
+- [LICENSE](LICENSE): Repository software license
+- [README.md](README.md): Repository overview, quickstart, and usage guide
+- [compose.yaml](compose.yaml): Hardened local loopback container compose stack
+- [docs/runbooks/operations.md](docs/runbooks/operations.md): Operations Runbook (`taste-engine`)
+- [env.example](env.example): Environment variable template
+- [scripts/mcp-stdio.ts](scripts/mcp-stdio.ts): MCP stdio transport entrypoint
+- [server.json](server.json): MCP server registry metadata (2025-12-11 schema)
+- [src/cli.ts](src/cli.ts): Primary CLI entrypoint
+- [src/index.ts](src/index.ts): Primary library entrypoint
+- [src/mcp/server.ts](src/mcp/server.ts): MCP HTTP server handler

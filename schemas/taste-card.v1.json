@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/opensquash/taste-engine/schemas/taste-card.v1.json",
+  "title": "TasteCardV1",
+  "description": "Read-only versioned project taste snapshot with verified citations, held-out accuracy, and WCAG AA ballot proposals.",
+  "type": "object",
+  "required": [
+    "schema",
+    "project",
+    "version",
+    "kind",
+    "tier",
+    "created_at",
+    "based_on",
+    "vectors",
+    "axes",
+    "claims",
+    "vocabulary",
+    "exemplars",
+    "drift",
+    "open_questions",
+    "proposals",
+    "how_to_use"
+  ],
+  "properties": {
+    "schema": { "const": "taste-card/1" },
+    "project": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,63}$" },
+    "version": { "type": "integer", "minimum": 1 },
+    "kind": { "enum": ["cold", "full"] },
+    "tier": { "enum": ["public-card", "scoped-lens", "private-full"] },
+    "created_at": { "type": "string", "format": "date-time" },
+    "based_on": {
+      "type": "object",
+      "required": ["reactions", "items", "ledger_sha256", "models"],
+      "properties": {
+        "reactions": { "type": "integer", "minimum": 0 },
+        "items": { "type": "integer", "minimum": 0 },
+        "ledger_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "models": { "type": "object", "additionalProperties": { "type": "string" } }
+      },
+      "additionalProperties": false
+    },
+    "validation": {
+      "type": "object",
+      "required": ["heldout_accuracy", "chance", "n_heldout"],
+      "properties": {
+        "heldout_accuracy": { "type": "number", "minimum": 0, "maximum": 1 },
+        "chance": { "type": "number", "minimum": 0, "maximum": 1 },
+        "n_heldout": { "type": "integer", "minimum": 0 },
+        "by_modality": { "type": "object" }
+      },
+      "additionalProperties": false
+    },
+    "vectors": { "type": "array" },
+    "axes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "nonMonotonic", "bins"],
+        "properties": {
+          "name": { "type": "string" },
+          "nonMonotonic": { "type": "boolean" },
+          "bins": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["range", "n", "yes_rate"],
+              "properties": {
+                "range": { "type": "string" },
+                "n": { "type": "integer", "minimum": 1 },
+                "yes_rate": { "type": "number", "minimum": 0, "maximum": 1 }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "text", "evidence", "counter_evidence", "n", "strength", "status"],
+        "properties": {
+          "id": { "type": "string" },
+          "text": { "type": "string" },
+          "evidence": { "type": "array", "minItems": 3, "items": { "type": "string" } },
+          "counter_evidence": { "type": "array", "items": { "type": "string" } },
+          "n": { "type": "integer", "minimum": 3 },
+          "strength": { "type": "number", "minimum": 0.65, "maximum": 1 },
+          "status": { "enum": ["finding", "hypothesis"] }
+        },
+        "additionalProperties": false
+      }
+    },
+    "vocabulary": {
+      "type": "object",
+      "required": ["yes", "no"],
+      "properties": {
+        "yes": { "type": "array", "items": { "type": "string" } },
+        "no": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    },
+    "exemplars": {
+      "type": "object",
+      "required": ["yes", "no"],
+      "properties": {
+        "yes": { "type": "array", "items": { "type": "string" } },
+        "no": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    },
+    "drift": { "type": "array", "items": { "type": "string" } },
+    "open_questions": { "type": "array", "items": { "type": "string" } },
+    "proposals": { "type": "array", "maxItems": 5 },
+    "how_to_use": { "type": "string" }
+  },
+  "additionalProperties": false
+}

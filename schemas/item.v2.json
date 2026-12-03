@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/opensquash/taste-engine/schemas/item.v2.json",
+  "title": "ItemV2",
+  "description": "Medium-agnostic artifact stored in the append-only taste ledger.",
+  "type": "object",
+  "required": ["id", "modality", "signalDomain", "source", "projects", "added_at"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "modality": { "enum": ["image", "audio", "video", "text", "web", "object", "place", "other"] },
+    "signalDomain": { "enum": ["music", "bookmarks", "rorschach", "art", "books", "movies", "worldview"] },
+    "source": { "type": "string", "minLength": 1, "maxLength": 64 },
+    "projects": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,63}$" }
+    },
+    "title": { "type": "string", "maxLength": 300 },
+    "by": { "type": "string", "maxLength": 200 },
+    "origin": { "type": "string", "maxLength": 500 },
+    "media": {
+      "type": "object",
+      "properties": {
+        "local": { "type": "string", "maxLength": 256 },
+        "mime": { "type": "string", "maxLength": 100 },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "previewAudio": { "type": "string", "maxLength": 256 }
+      },
+      "additionalProperties": false
+    },
+    "text": { "type": "string", "maxLength": 8000 },
+    "caption": { "type": "string", "maxLength": 600 },
+    "labels": {
+      "type": "object",
+      "additionalProperties": { "type": ["string", "number", "boolean"] }
+    },
+    "embeddings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["space", "model", "dim", "ref"],
+        "properties": {
+          "space": { "enum": ["local-feature", "text", "image", "audio"] },
+          "model": { "type": "string", "minLength": 1 },
+          "dim": { "type": "integer", "minimum": 1 },
+          "ref": { "type": "string", "minLength": 1 },
+          "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "added_at": { "type": "string", "format": "date-time" },
+    "supersedes_item": { "type": "string" }
+  },
+  "additionalProperties": false
+}

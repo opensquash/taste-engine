@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/opensquash/taste-engine/schemas/reaction.v2.json",
+  "title": "ReactionV2",
+  "description": "Append-only human response to one item within one project lens. Corrections append with supersedes.",
+  "type": "object",
+  "required": ["id", "item_id", "project", "session", "ts", "verdict", "tags"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^r-[0-9a-f]{16}$" },
+    "item_id": { "type": "string", "minLength": 1 },
+    "project": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,63}$" },
+    "session": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "ts": { "type": "string", "format": "date-time" },
+    "shown_at": { "type": ["string", "null"], "format": "date-time" },
+    "dwell_ms": { "type": ["integer", "null"], "minimum": 0 },
+    "verdict": { "enum": ["y", "n", "m", null] },
+    "intensity": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+    "note": {
+      "type": "object",
+      "required": ["text", "via"],
+      "properties": {
+        "text": { "type": "string", "maxLength": 4000 },
+        "via": { "enum": ["typed", "voice", "none"] },
+        "audio": { "type": ["string", "null"] },
+        "stt_ms": { "type": ["number", "null"] },
+        "stt_error": { "type": ["string", "null"] }
+      },
+      "additionalProperties": false
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string", "maxLength": 64 }
+    },
+    "pair": {
+      "type": "object",
+      "required": ["other_item_id", "choice"],
+      "properties": {
+        "other_item_id": { "type": "string", "minLength": 1 },
+        "choice": { "enum": ["prefer_a", "prefer_b", "reject_both"] }
+      },
+      "additionalProperties": false
+    },
+    "excluded": { "type": "boolean" },
+    "supersedes": { "type": "string" }
+  },
+  "additionalProperties": false
+}

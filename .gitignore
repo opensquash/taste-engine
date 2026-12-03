@@ -1,0 +1,15 @@
+node_modules/
+dist/
+coverage/
+data/
+media/
+audio/
+vectors/
+archives/
+.env
+.env.*
+*.local.*
+config/*.json
+!config/*.example.json
+*.log
+.DS_Store

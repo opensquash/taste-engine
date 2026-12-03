@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/opensquash/taste-engine/schemas/taste-graph.v1.json",
+  "title": "TasteGraphV1",
+  "description": "Four-layer, seven-modality evidence-backed Personal Taste Graph with privacy-tier provenance.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "snapshotId",
+    "project",
+    "generatedAt",
+    "tier",
+    "coverage",
+    "provenance",
+    "taxonomy",
+    "sensibility",
+    "temporal",
+    "integrity"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "snapshotId": { "type": "string", "minLength": 1 },
+    "project": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,63}$" },
+    "generatedAt": { "type": "string", "format": "date-time" },
+    "tier": { "enum": ["public-card", "scoped-lens", "private-full"] },
+    "coverage": {
+      "type": "object",
+      "required": ["presentModalities", "missingModalities", "perModalityCounts"],
+      "properties": {
+        "presentModalities": { "type": "array", "items": { "type": "string" } },
+        "missingModalities": { "type": "array", "items": { "type": "string" } },
+        "perModalityCounts": { "type": "object", "additionalProperties": { "type": "integer", "minimum": 0 } }
+      },
+      "additionalProperties": false
+    },
+    "validation": { "type": "object" },
+    "provenance": {
+      "type": "object",
+      "required": ["ledgerSha256", "evidenceIndex", "rorschachTrialCount", "sanitizationWarnings"],
+      "properties": {
+        "ledgerSha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "evidenceIndex": { "type": "array" },
+        "rorschachTrialCount": { "type": "integer", "minimum": 0 },
+        "rorschachLogSha256": { "type": "string" },
+        "sanitizationWarnings": { "type": "object", "additionalProperties": { "type": "integer", "minimum": 0 } }
+      },
+      "additionalProperties": false
+    },
+    "taxonomy": { "type": "object" },
+    "sensibility": {
+      "type": "object",
+      "required": ["axes", "antiTasteRules", "frontierCuriosities"],
+      "properties": {
+        "axes": { "type": "array" },
+        "antiTasteRules": { "type": "array" },
+        "frontierCuriosities": { "type": "array" }
+      },
+      "additionalProperties": false
+    },
+    "temporal": {
+      "type": "object",
+      "properties": {
+        "windowStart": { "type": "string" },
+        "windowEnd": { "type": "string" },
+        "parentSnapshotId": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "worldview": {
+      "type": "object",
+      "required": ["schemaVersion", "sensitivity", "ratifiedByUser", "ratifiedAt"],
+      "properties": {
+        "schemaVersion": { "const": 1 },
+        "sensitivity": { "const": "private-full" },
+        "ratifiedByUser": { "const": true },
+        "ratifiedAt": { "type": "string", "format": "date-time" },
+        "epistemicPostures": { "type": "array" },
+        "traditionsAndAnchors": { "type": "array" },
+        "ethicalCommitments": { "type": "array" },
+        "rhetoricalRedLines": { "type": "array" },
+        "productiveTensions": { "type": "array" }
+      },
+      "additionalProperties": false
+    },
+    "integrity": {
+      "type": "object",
+      "required": ["canonicalSha256"],
+      "properties": {
+        "canonicalSha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

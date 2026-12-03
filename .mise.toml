@@ -1,0 +1,11 @@
+[tools]
+bun = "1.4.5"
+
+[tasks.test]
+run = "bun test"
+
+[tasks.typecheck]
+run = "bun run typecheck"
+
+[tasks.demo]
+run = "bun run demo"

@@ -1,0 +1,22 @@
+name: Security
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "17 6 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  security:
+    uses: opensquash/.github/.github/workflows/reusable-security.yml@4e2f5d08fdd467d01921b2d8ff2b486673a7209e # main
+    with:
+      dockerfile-path: "Dockerfile"
