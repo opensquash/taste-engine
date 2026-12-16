@@ -2,10 +2,12 @@
 
 Zero-dependency, offline-first Personal Taste Ledger, Quiet Room Rorschach UX/UI calibration studio, empirical held-out validator, and privacy-tiered `TASTE.md` compiler built on Bun `>= 1.4.5`.
 
+> Part of the [opensquash](https://github.com/opensquash) open-source toolkit (`v1.0.0`, **MIT**, zero runtime dependencies; showcase page at `squash.tools/work` pending DNS cutover).
+
 ## Highlights
 
 - **4-Primitive Append-Only Ledger (`schemas/*.json`, Draft 2020-12):** Medium-agnostic `Item`, `Representation`, `Reaction` (`supersedes`, `excluded`, somatic `dwell_ms`, pairwise choices), and `Project` lenses (the same artifact can be `yes` in one project and `no` in another) stored as append-only JSONL with rebuildable `.f32` vectors.
-- **Zero-GPU Empirical Held-Out Validation (`taste eval`):** Chronological 80/20 held-out test proving whether a snapshot predicts unseen binary human verdicts better than chance using a deterministic zero-GPU `256`-d `LocalFeatureVectorizer` (centroid + kNN-7 vs. majority baseline, per-modality breakdown).
+- **Zero-GPU Empirical Held-Out Validation (`taste eval`):** Chronological 80/20 held-out test (`minLabelled = 20` binary `y`/`n` reactions) comparing centroid + kNN-7 against a majority baseline using `local-hash-256` (deterministic 256-d SHA-256 signed lexical/tag feature hashing, or optional external `.f32` embeddings; per-modality breakdown).
 - **Four Disciplined Engine Roles (*"Only the Human Reacts"*):**
   - **Scribe:** Non-destructive offline tagging; `note.text` immutable; `verdict_inferred` restricted strictly to `verdict === null && confidence >= 0.8`; prompt-injection notes flagged `suspicious: true`.
   - **Miner:** Hard `verifySnapshotCitations()` pre-write gate (`cold` `< 30` verdicts with `0` claims, `>= 3` unique valid reaction citations per claim, `n < 15` marked `hypothesis`, counter-evidence, non-monotonic binned axes such as `crafted > raw > glossy-commercial`).
@@ -53,6 +55,12 @@ taste mcp --dir ./data                                      # read-only 4-tool s
 - **Local-first default:** Zero outbound network calls, zero external CDNs, zero telemetry.
 - **Hardened Studio (`127.0.0.1` default):** Rejects evil `Host`/`Origin` (`403`), enforces `Content-Security-Policy: default-src 'self'`, caps bodies (`256 KiB` JSON / `8 MiB` multipart `413`), and refuses non-loopback `--host` without `--auth-token`.
 - **Untrusted-import firewall:** Neutralizes prompt injections, XSS, SVG/Markdown/YAML breakouts, CSV formulas, zip-bombs/zip-slip, symlink escapes, and SSRF private/loopback/metadata IPs.
+
+## Evaluation Methodology & Limits
+
+- **Cold-start floor (`minLabelled = 20`):** `evaluateHoldout()` in `src/engine/predict.ts` requires at least 20 non-excluded binary (`y`/`n`) reactions with vectors before running the chronological 80/20 split (`k = 7`). Below 20 labelled items, `taste eval` returns `ok: false`.
+- **Lexical/tag hashing vs. neural embeddings:** Default `local-hash-256` (`vectorizeItem()` in `src/engine/vectorize.ts`) hashes modality (`0.9`), domain (`0.9`), source (`0.5`), discretized labels (`2.2`), tags (`1.8`), unigrams (`1.0`), and bigrams (`0.7`) into a normalized 256-d `Float32Array` via SHA-256. It is deterministic and zero-GPU rather than a neural embedding model; semantic similarity requires supplying external `.f32` embedding vectors.
+- **Synthetic demo caveat:** `bun run demo` evaluates `taste eval` over curated synthetic fixtures (`Crafted Brutalist` vs. `Glossy SaaS`) that are linearly separable by tags and labels. Demo `liftOverChance` verifies the pipeline deterministically and should not be read as real-world generalization.
 
 ## License
 

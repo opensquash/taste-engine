@@ -1,0 +1,26 @@
+{
+  "name": "taste-engine",
+  "version": "1.0.0",
+  "description": "Zero-dependency Personal Taste Ledger, Quiet Room Rorschach calibration studio, held-out validator, and privacy-tiered TASTE.md compiler.",
+  "author": {
+    "name": "opensquash"
+  },
+  "homepage": "https://github.com/opensquash/taste-engine#readme",
+  "repository": "https://github.com/opensquash/taste-engine",
+  "license": "MIT",
+  "keywords": [
+    "taste-ledger",
+    "personal-taste",
+    "design-tokens",
+    "rorschach",
+    "bradley-terry",
+    "held-out-eval",
+    "mcp",
+    "local-first",
+    "zero-dependency",
+    "bun"
+  ],
+  "skills": [
+    "./.agents/skills/"
+  ]
+}

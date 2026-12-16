@@ -1,0 +1,14 @@
+{
+  "name": "taste-engine",
+  "owner": {
+    "name": "opensquash"
+  },
+  "description": "Zero-dependency Personal Taste Ledger, Quiet Room Rorschach calibration studio, held-out validator, and privacy-tiered TASTE.md compiler.",
+  "plugins": [
+    {
+      "name": "taste-engine",
+      "source": "./",
+      "description": "Offline-first 4-primitive Personal Taste Ledger with chronological 80/20 held-out validation, 7 offline signal modalities, and privacy-tiered TASTE.md compilers."
+    }
+  ]
+}
