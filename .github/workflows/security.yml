@@ -17,6 +17,15 @@ concurrency:
 
 jobs:
   security:
+    permissions:
+      contents: read
+      actions: read
+      checks: read
+      issues: read
+      pull-requests: read
+      statuses: read
+      security-events: write
+      id-token: write
     uses: opensquash/.github/.github/workflows/reusable-security.yml@4e2f5d08fdd467d01921b2d8ff2b486673a7209e # main
     with:
       dockerfile-path: "Dockerfile"

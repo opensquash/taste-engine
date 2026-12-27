@@ -21,7 +21,7 @@ Zero-dependency, offline-first Personal Taste Ledger, Quiet Room Rorschach UX/UI
 Zero GPU, zero API keys, zero personal files:
 
 ```bash
-bun install --offline
+bun install
 bun run demo
 bun run demo -- --json
 ```
