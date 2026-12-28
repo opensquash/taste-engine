@@ -26,7 +26,7 @@
     "typecheck": "bun x --bun --no-install tsc --noEmit"
   },
   "devDependencies": {
-    "@types/bun": "^1.4.4",
+    "@types/bun": "^1.5.0",
     "typescript": "^5.9.3"
   }
 }
